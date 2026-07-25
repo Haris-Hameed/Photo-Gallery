@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Photo Gallery</title>
+<style>
+  :root {
+    --ink: #22201d;
+    --paper: #f6f4ef;
+    --line: #d8d3c8;
+    --accent: #3d5a4c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 40px 20px 80px;
+  }
+
+  header {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    color: #6b6559;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* --- Preview area (this is the element the JS updates) --- */
+  #image {
+    height: 320px;
+    border: 1px solid var(--line);
+    background-color: #e9e5db;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transition: background-image 0.15s ease-in-out;
+  }
+
+  #image p {
+    margin: 0;
+    width: 100%;
+    padding: 14px 10px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(34, 32, 29, 0.55);
+  }
+
+  /* --- Thumbnail gallery --- */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+
+  .gallery img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    display: block;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .gallery img:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  footer {
+    max-width: 900px;
+    margin: 40px auto 0;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    color: #8a8375;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Field Notes Gallery</h1>
+  <p>Hover a thumbnail to preview it above</p>
+</header>
+
+<main>
+
+  <!-- Preview element: its text and background-image are updated by JS -->
+  <div id="image">
+    <p>Hover over an image below to display here.</p>
+  </div>
+
+  <!-- Thumbnails: each one listens for mouseover / mouseout -->
+  <div class="gallery">
+    <img src="https://picsum.photos/id/1015/400/300" alt="River winding through a green valley">
+    <img src="https://picsum.photos/id/1016/400/300" alt="Rocky mountain ridge at sunrise">
+    <img src="https://picsum.photos/id/1018/400/300" alt="Pine forest along a lakeshore">
+    <img src="https://picsum.photos/id/1019/400/300" alt="Desert dunes under a clear sky">
+    <img src="https://picsum.photos/id/1021/400/300" alt="Waterfall in a mossy canyon">
+    <img src="https://picsum.photos/id/1024/400/300" alt="Camel silhouettes on a dune ridge">
+    <img src="https://picsum.photos/id/1039/400/300" alt="Snow-capped peak above the clouds">
+    <img src="https://picsum.photos/id/1043/400/300" alt="Field of wildflowers at dusk">
+  </div>
+
+</main>
+
+<footer>
+  Interactive Photo Gallery — DOM events assignment
+</footer>
+
+<script>
+  /*
+    upDate()
+    Runs on mouseover of a thumbnail.
+    - previewPic is the thumbnail image the mouse is currently over
+    - we read its alt text and src, then push both into the #image element
+  */
+  function upDate(event) {
+    const previewPic = event.target;
+
+    // Step 3.1 / 3.2 — confirm the event fires and inspect the data
+    console.log('upDate triggered on:', previewPic.alt, previewPic.src);
+
+    const imageDiv = document.getElementById('image');
+
+    // Step 3.3 — update the caption text
+    imageDiv.querySelector('p').textContent = previewPic.alt;
+
+    // Step 3.5 — update the background image
+    imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+  }
+
+  /*
+    undo()
+    Runs on mouseout of a thumbnail.
+    Resets the preview area back to its original empty state.
+  */
+  function undo() {
+    const imageDiv = document.getElementById('image');
+
+    // Step 4.1 — clear the background image
+    imageDiv.style.backgroundImage = "url('')";
+
+    // Step 4.2 — restore the original placeholder text
+    imageDiv.querySelector('p').textContent = 'Hover over an image below to display here.';
+  }
+
+  // Wire up every thumbnail to the two handlers above
+  const thumbnails = document.querySelectorAll('.gallery img');
+  thumbnails.forEach(function (thumb) {
+    thumb.addEventListener('mouseover', upDate);
+    thumb.addEventListener('mouseout', undo);
+  });
+</script>
+
+</body>
+</html>
